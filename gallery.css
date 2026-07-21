@@ -1,0 +1,679 @@
+/* Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(to bottom,#081229,#16213e,#2d1b69);
+    overflow-x:hidden;
+    color:white;
+    min-height:100vh;
+}
+
+/* Heading */
+
+h1{
+    text-align:center;
+    margin-top:40px;
+    margin-bottom:60px;
+    font-size:50px;
+    text-shadow:0 0 20px #ff9ff3;
+}
+
+/* Moon */
+
+.moon{
+    width:180px;
+    height:180px;
+    background:#fff8dc;
+    border-radius:50%;
+    position:fixed;
+    top:40px;
+    right:70px;
+    box-shadow:
+    0 0 30px white,
+    0 0 80px white,
+    0 0 120px #fff8dc;
+    z-index:-2;
+}
+
+/* Stars */
+
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background-image:
+    radial-gradient(white 1px, transparent 1px);
+    background-size:35px 35px;
+    opacity:.4;
+    z-index:-3;
+}
+
+/* Fairy Lights */
+
+.lights{
+    width:100%;
+    display:flex;
+    justify-content:space-evenly;
+    margin-bottom:20px;
+}
+
+.lights span{
+
+width:18px;
+height:18px;
+
+background:#ffe066;
+
+border-radius:50%;
+
+box-shadow:
+0 0 10px yellow,
+0 0 20px yellow,
+0 0 40px yellow;
+
+animation:blink 1s infinite alternate;
+
+}
+
+.lights span:nth-child(even){
+
+animation-delay:.5s;
+
+}
+
+@keyframes blink{
+
+from{
+
+opacity:.4;
+
+}
+
+to{
+
+opacity:1;
+
+}
+
+}
+
+/* Rope */
+
+.rope{
+
+width:90%;
+
+height:5px;
+
+background:#c49b66;
+
+margin:40px auto;
+
+border-radius:20px;
+
+}
+
+/* Gallery */
+
+.gallery{
+
+display:flex;
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+gap:35px;
+
+margin-bottom:70px;
+
+}
+
+/* Photo */
+
+.photo{
+
+position:relative;
+
+animation:swing 3s ease-in-out infinite;
+
+transform-origin:top center;
+
+}
+
+/* String */
+
+.photo::before{
+
+content:"";
+
+position:absolute;
+
+width:3px;
+
+height:60px;
+
+background:white;
+
+top:-60px;
+
+left:50%;
+
+}
+
+/* Clip */
+
+.photo::after{
+
+content:"📌";
+
+position:absolute;
+
+top:-82px;
+
+left:45%;
+
+font-size:28px;
+
+}
+
+/* Image */
+
+.photo img{
+
+width:210px;
+
+height:270px;
+
+object-fit:cover;
+
+border:12px solid white;
+
+background:white;
+
+padding:8px;
+
+box-shadow:
+0 0 20px pink;
+
+border-radius:8px;
+
+transition:.4s;
+
+cursor:pointer;
+
+}
+
+/* Hover */
+
+.photo img:hover{
+
+transform:scale(1.08);
+
+box-shadow:
+
+0 0 20px cyan,
+0 0 40px cyan,
+0 0 80px cyan;
+
+}
+
+/* Swing */
+
+@keyframes swing{
+
+0%{
+
+transform:rotate(-3deg);
+
+}
+
+50%{
+
+transform:rotate(3deg);
+
+}
+
+100%{
+
+transform:rotate(-3deg);
+
+}
+
+}
+
+/* Next Button */
+
+.next{
+
+text-align:center;
+
+margin:60px;
+
+}
+
+button{
+
+padding:15px 45px;
+
+font-size:20px;
+
+border:none;
+
+border-radius:40px;
+
+background:#ff4fa3;
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.1);
+
+background:#ff0088;
+
+}
+
+/* Lightbox */
+
+#lightbox{
+
+display:none;
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(0,0,0,.9);
+
+justify-content:center;
+
+align-items:center;
+
+z-index:100;
+
+}
+
+#lightbox img{
+
+max-width:80%;
+
+max-height:85%;
+
+border:10px solid white;
+
+border-radius:15px;
+
+}
+
+#close{
+
+position:absolute;
+
+top:20px;
+
+right:40px;
+
+font-size:50px;
+
+color:white;
+
+cursor:pointer;
+
+}
+/* ------------------------------
+   Falling Sakura Petals
+--------------------------------*/
+
+.petals{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.petal{
+    position:absolute;
+    width:18px;
+    height:18px;
+    background:pink;
+    border-radius:60% 40% 60% 40%;
+    opacity:.8;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+
+0%{
+transform:translateY(-50px) rotate(0deg);
+}
+
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+
+}
+
+/* ------------------------------
+      Floating Hearts
+--------------------------------*/
+
+.heart{
+
+position:fixed;
+
+bottom:-50px;
+
+font-size:22px;
+
+animation:heartMove 10s linear infinite;
+
+opacity:.6;
+
+pointer-events:none;
+
+}
+
+@keyframes heartMove{
+
+0%{
+
+transform:translateY(0) scale(1);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-110vh) scale(1.5);
+
+opacity:0;
+
+}
+
+}
+
+/* ------------------------------
+      Sparkles
+--------------------------------*/
+
+.sparkle{
+
+position:fixed;
+
+width:6px;
+
+height:6px;
+
+background:white;
+
+border-radius:50%;
+
+box-shadow:
+
+0 0 10px white,
+
+0 0 20px cyan,
+
+0 0 40px cyan;
+
+animation:twinkle 2s infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+from{
+
+opacity:.2;
+
+transform:scale(.5);
+
+}
+
+to{
+
+opacity:1;
+
+transform:scale(1.3);
+
+}
+
+}
+
+/* ------------------------------
+      Polaroid Caption
+--------------------------------*/
+
+.photo::before{
+
+content:"Best Memory";
+
+position:absolute;
+
+bottom:-35px;
+
+left:50%;
+
+transform:translateX(-50%);
+
+font-size:16px;
+
+font-family:cursive;
+
+color:white;
+
+}
+
+/* ------------------------------
+      Responsive
+--------------------------------*/
+
+@media(max-width:900px){
+
+.gallery{
+
+gap:20px;
+
+}
+
+.photo img{
+
+width:150px;
+
+height:200px;
+
+}
+
+h1{
+
+font-size:35px;
+
+}
+
+}
+
+@media(max-width:600px){
+
+.gallery{
+
+flex-direction:column;
+
+align-items:center;
+
+}
+
+.photo img{
+
+width:220px;
+
+height:280px;
+
+}
+
+}
+/* Popup */
+
+.popup{
+
+display:none;
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(0,0,0,.75);
+
+justify-content:center;
+
+align-items:center;
+
+z-index:999;
+
+backdrop-filter:blur(8px);
+
+}
+
+.popup-box{
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(15px);
+
+padding:35px;
+
+border-radius:25px;
+
+text-align:center;
+
+width:420px;
+
+border:2px solid white;
+
+animation:pop .5s;
+
+color:white;
+
+box-shadow:0 0 30px hotpink;
+
+}
+
+@keyframes pop{
+
+0%{
+
+transform:scale(.5);
+
+opacity:0;
+
+}
+
+100%{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+
+.cakeEmoji{
+
+font-size:90px;
+
+animation:bounce 1s infinite;
+
+}
+
+@keyframes bounce{
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+}
+
+.popup-box h2{
+
+margin:15px 0;
+
+font-size:32px;
+
+color:#FFD700;
+
+}
+
+.popup-box p{
+
+font-size:18px;
+
+line-height:30px;
+
+margin-bottom:20px;
+
+}
+
+.popup-box button{
+
+padding:15px 35px;
+
+font-size:20px;
+
+border:none;
+
+border-radius:40px;
+
+background:#ff4fa3;
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.popup-box button:hover{
+
+transform:scale(1.08);
+
+background:#ff0088;
+
+}
